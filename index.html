@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>ATLAS — autorização recebida</title>
+<style>
+  body{font:17px/1.5 system-ui,Segoe UI,Arial,sans-serif;max-width:620px;margin:10vh auto;padding:24px;color:#172033}
+  h1{font-size:1.4rem}
+  ol li{margin:.4rem 0}
+  .ok{color:#0a7d32}
+  .warn{color:#a35a00}
+</style>
+</head>
+<body>
+<h1 id="titulo">ATLAS</h1>
+<p id="msg">Esta página só é usada na conexão do ATLAS com o Mercado Livre.</p>
+<ol id="passos" hidden>
+  <li>Clique uma vez na <b>barra de endereço</b> lá em cima (o endereço inteiro fica selecionado).</li>
+  <li>Aperte <b>Ctrl+C</b> para copiar.</li>
+  <li>Volte para a <b>janela preta do ATLAS</b>, clique com o botão direito para colar e aperte <b>Enter</b>.</li>
+</ol>
+<p><small>Esta página não guarda, não envia e não lê nenhum dado. O código no endereço só funciona junto com a chave que fica no seu computador.</small></p>
+<script>
+  // Somente leitura local do endereço para escolher a mensagem; nada é enviado a lugar nenhum.
+  var p = new URLSearchParams(location.search);
+  if (p.get("code")) {
+    document.getElementById("titulo").innerHTML = '<span class="ok">Autorização recebida ✔</span>';
+    document.getElementById("msg").textContent = "Falta só um passo:";
+    document.getElementById("passos").hidden = false;
+  } else if (p.get("error")) {
+    document.getElementById("titulo").innerHTML = '<span class="warn">Autorização não concluída</span>';
+    document.getElementById("msg").textContent = "O Mercado Livre não concluiu a autorização. Volte à janela do ATLAS e tente de novo.";
+  }
+</script>
+</body>
+</html>
